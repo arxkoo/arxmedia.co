@@ -191,4 +191,71 @@
       b.addEventListener('click', function () { play(b.getAttribute('data-yt'), b.getAttribute('data-yt-name')); });
     });
   }
+
+  /* ---------- AI chat (ARX & ISEKAI ZERO only) ----------
+   Set CHAT_ENDPOINT to your deployed tools/chat-worker.js URL to answer with Claude.
+   Left empty (or if the request fails) it answers from the built-in knowledge base below. */
+  var CHAT_ENDPOINT = '';
+  function arxAnswer(q) {
+    var s = (' ' + String(q || '').toLowerCase().replace(/[^a-z0-9一-鿿 ]+/g, ' ') + ' ').replace(/\s+/g, ' ');
+    function has(w) { for (var i = 0; i < w.length; i++) { if (s.indexOf(w[i]) !== -1) return true; } return false; }
+    var KB = [
+      { k: [' hi ', ' hello ', ' hey ', ' yo ', 'good morning', 'good evening'], a: 'Hi! I can answer questions about ARX and ISEKAI ZERO. Try asking what ARX does, what ISEKAI ZERO is, or whether we are hiring.' },
+      { k: ['career', 'hiring', ' job', 'vacanc', 'position', ' role', 'intern', 'apply', ' cv', 'resume', 'work with you', 'work at'], a: 'We are hiring an Executive Assistant to the COO, an Account Manager, and an Account Assistant cum Admin. See the Careers page for details, and send your CV to admin@arxmedia.co with the role in the subject line.' },
+      { k: ['contact', 'email', 'phone', 'reach', 'talk to', 'quote', 'enquir', 'inquir'], a: 'You can email us at admin@arxmedia.co, or use the enquiry form on the Contact page.' },
+      { k: ['address', 'where are you', 'located', 'location', 'office', 'kuching', 'sarawak', 'headquarter', ' hq'], a: 'ARX is based in Kuching, Sarawak, Malaysia: 8th Floor, Chen Ling Tower, The Podium, Parent Lot 278, Block 208, KNLD, Q3A, 93200 Kuching, Sarawak.' },
+      { k: ['price', 'cost', 'free', 'subscription', 'pay '], a: 'For ISEKAI ZERO plans and in-app pricing, see isekaizero.ai. For pricing on client projects, email admin@arxmedia.co with a short brief.' },
+      { k: ['creator', 'earn', 'profit', 'revenue share', 'monet', 'write stor', 'make a story', 'build a world', 'build world'], a: 'On ISEKAI ZERO, creators build worlds, stories and characters that others play. Creators receive a 25% profit share from text generation in their stories.' },
+      { k: ['download', 'app store', 'google play', 'android', 'ios', 'iphone', 'browser', 'where can i play', 'how to play', 'play it'], a: 'You can play ISEKAI ZERO on iOS, Android, or straight in your browser at isekaizero.ai.' },
+      { k: ['language', 'chinese', 'malay', 'japanese', 'english'], a: 'ISEKAI ZERO is available in 17 languages.' },
+      { k: ['michiru', 'jiku', 'mascot', 'cat '], a: 'Michiru is the witch heroine of ISEKAI ZERO, and Jiku is her winged black cat companion. You will meet them across the ISEKAI ZERO page and our community.' },
+      { k: ['discord', 'community', 'social'], a: 'Join the ISEKAI ZERO community on Discord to meet other players and creators. The link is on the ISEKAI ZERO page and in the site footer.' },
+      { w: 1, k: ['isekai', 'zero', 'game', 'story', 'stories', 'character', 'roleplay', 'role play', 'rpg'], a: 'ISEKAI ZERO is our AI gaming platform for immersive interactive stories. Characters remember you, every choice branches the story, and you can build your own worlds for others to explore. Play on iOS, Android or at isekaizero.ai.' },
+      { k: [' vr', 'virtual reality', 'headset', 'metaverse'], a: 'We build virtual reality experiences for training, education, property, healthcare and entertainment, from 360 tours to fully immersive environments.' },
+      { k: [' ar ', 'augmented', 'mural', 'filter', 'mixed reality', ' xr', ' mr '], a: 'We build augmented and mixed reality experiences for retail, marketing and public spaces, including the Indian Street AR Mural in Kuching, recognised as the largest AR mural in Malaysia.' },
+      { w: 1, k: ['immers'], a: 'Immersion is our focus. Through VR, AR and AI storytelling we create experiences people step into, and ISEKAI ZERO brings that to interactive stories you live rather than watch.' },
+      { k: [' ai ', 'artificial intelligence', 'machine learning', 'chatbot', 'kristy', 'assistant', ' llm'], a: 'Our AI work includes ISEKAI ZERO, KRISTY.AI (a framework for custom personal AI assistants) and MEDIVERSE (an AI symptom checker), plus custom AI systems for clients.' },
+      { k: ['portfolio', 'project', 'client', 'case stud', 'past work', 'built'], a: 'Selected work includes ISEKAI ZERO, KRISTY.AI, MEDIVERSE, Quantum Vision, Dorm 360 and the Indian Street AR Mural. The Portfolio page lists them all.' },
+      { w: 1, k: ['service', 'solution', 'offer', 'what do you do', 'what does arx do', 'help my business', 'consult'], a: 'ARX builds immersive technology: AI gaming, virtual reality, augmented and mixed reality, artificial intelligence, UI/UX design, tech consultation and business integration. Our own product is ISEKAI ZERO.' },
+      { w: 1, k: ['arx', 'company', 'who are you', 'about you', 'founded', 'since', 'singapore'], a: 'ARX (ARx Media Sdn Bhd) is a full-stack immersive technology company founded in 2019 in Kuching, Sarawak, Malaysia, with ARx Media Group Pte. Ltd. in Singapore. We build VR, AR and AI experiences and created ISEKAI ZERO.' }
+    ];
+    var best = null, score = 0;
+    for (var i = 0; i < KB.length; i++) {
+      var c = 0; for (var j = 0; j < KB[i].k.length; j++) { if (s.indexOf(KB[i].k[j]) !== -1) c++; }
+      c = c * (KB[i].w || 3);
+      if (c > score) { score = c; best = KB[i]; }
+    }
+    if (best) return best.a;
+    if (has(['arx', 'isekai'])) return 'Good question. I do not have that detail here, so please email admin@arxmedia.co and the team will help.';
+    return 'I can only help with questions about ARX and ISEKAI ZERO. Try asking what ARX does, what ISEKAI ZERO is, or about our open roles.';
+  }
+  
+  document.querySelectorAll('form[data-arx-chat]').forEach(function (form) {
+    var wrap = form.closest('.arx-chat') || form.parentNode;
+    var history = [], busy = false;
+    var log = wrap.querySelector('.arx-chat-log');
+    var pop = wrap.querySelector('.arx-chat-pop') || log;
+    var closeBtn = wrap.querySelector('[data-chat-close]');
+    if (closeBtn) closeBtn.addEventListener('click', function () { pop.style.display = 'none'; log.innerHTML = ''; history = []; input.focus(); });
+    var input = form.querySelector('input');
+    var btn = form.querySelector('button');
+    function add(cls, text) {
+      var d = document.createElement('div'); d.className = 'arx-msg ' + cls; d.textContent = text;
+      log.appendChild(d); pop.style.display = 'flex'; log.scrollTop = log.scrollHeight; return d;
+    }
+    function ask(q) {
+      q = String(q || '').trim(); if (!q || busy) return;
+      add('arx-msg-me', q); history.push({ role: 'user', content: q });
+      if (!CHAT_ENDPOINT) { var a = arxAnswer(q); add('arx-msg-ai', a); history.push({ role: 'assistant', content: a }); return; }
+      busy = true; btn.disabled = true;
+      var t = add('arx-msg-ai arx-msg-typing', 'Thinking…');
+      fetch(CHAT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { return (d && d.reply) || arxAnswer(q); })
+        .catch(function () { return arxAnswer(q); })
+        .then(function (a) { t.className = 'arx-msg arx-msg-ai'; t.textContent = a; history.push({ role: 'assistant', content: a }); log.scrollTop = log.scrollHeight; busy = false; btn.disabled = false; });
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
+    wrap.querySelectorAll('[data-chat-q]').forEach(function (b) { b.addEventListener('click', function () { ask(b.getAttribute('data-chat-q')); input.focus(); }); });
+  });
 })();
