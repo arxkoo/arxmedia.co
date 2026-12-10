@@ -92,7 +92,7 @@ a.arx-row:hover img{transform:scale(1.03)}
 @keyframes arx-menu-in{from{opacity:0;translate:0 -8px}to{opacity:1;translate:none}}
 .arx-menu-panel a{color:#C4C4C4}
 .arx-menu-panel a.arx-btn{color:#050505}
-@media (max-width:860px){.arx-nav-links{display:none!important}.arx-menu{display:block}}
+@media (max-width:1000px){.arx-nav-links{display:none!important}.arx-menu{display:block}}
 @media (max-width:600px){.arx-card{min-height:0!important}}
 @media (hover:none){.arx-sol-img img{filter:none!important}}
 @media (max-width:600px){.arx-wrow{display:grid!important;grid-template-columns:116px 1fr;grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:4px;align-items:start!important;padding:20px 4px!important}.arx-wrow:hover{padding-left:4px!important}.wr-thumb{grid-row:1 / 4;width:116px!important;height:78px!important}.wr-name{font-size:17px!important;font-weight:400!important;line-height:1.25}.wr-kind{font-size:10px!important;letter-spacing:.18em!important}.wr-text{font-size:13px!important;line-height:1.5}.arx-iz-box{min-height:600px!important;row-gap:20px!important}.arx-iz-box p{font-size:14px}:is(.arx-btn,.iz-btn:not(.iz-soc)){white-space:nowrap;flex:0 1 auto;min-width:0;justify-content:center}div:has(> :is(a,span,button).arx-btn ~ :is(a,span,button).arx-btn),div:has(> .iz-btn:not(.iz-soc) ~ .iz-btn:not(.iz-soc)){flex-wrap:nowrap!important;gap:8px!important}div:has(> .arx-btn ~ .arx-btn) > .arx-btn{padding:13px 16px!important;font-size:14px!important;gap:8px!important}div:has(> .iz-btn:not(.iz-soc) ~ .iz-btn:not(.iz-soc)) > .iz-btn{padding:11px 10px!important;font-size:12px!important;gap:5px!important}}
