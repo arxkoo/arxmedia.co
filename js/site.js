@@ -178,8 +178,9 @@
       list.forEach(function (b) {
         var on = b.getAttribute('data-yt') === id;
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.style.background = on ? 'rgba(255,193,7,0.12)' : 'rgba(26,13,107,0.35)';
-        b.style.borderColor = on ? 'rgba(255,193,7,0.7)' : 'rgba(255,193,7,0.18)';
+        if (player.hasAttribute('data-on-bg')) { b.style.background = player.getAttribute(on ? 'data-on-bg' : 'data-off-bg'); }
+        else { b.style.background = on ? 'rgba(255,193,7,0.12)' : 'rgba(26,13,107,0.35)';
+        b.style.borderColor = on ? 'rgba(255,193,7,0.7)' : 'rgba(255,193,7,0.18)'; }
       });
     }
     var startBtn = player.querySelector('[data-yt-play]');
