@@ -174,6 +174,7 @@
       f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
       player.appendChild(f);
       if (titleEl) titleEl.textContent = name;
+      document.querySelectorAll('[data-yt-info]').forEach(function (n) { n.style.display = n.getAttribute('data-yt-info') === id ? 'flex' : 'none'; });
       if (watchEl) watchEl.href = 'https://www.youtube.com/watch?v=' + id;
       list.forEach(function (b) {
         var on = b.getAttribute('data-yt') === id;
