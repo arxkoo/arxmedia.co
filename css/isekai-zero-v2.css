@@ -40,6 +40,7 @@
  .v2-hero-main{flex-direction:column}
  .v2-vert{display:none}
  .v2-jiku{width:180px!important}
+ .v2-star{align-self:center!important;margin:-56px 0 0!important}
 }
 .v2-story{transition:transform .2s,box-shadow .2s}.v2-story:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 #1A1033!important}
 .v2-faq summary{list-style:none}.v2-faq summary::-webkit-details-marker{display:none}.v2-faq[open] .v2-plus{transform:rotate(45deg)}.v2-plus{transition:transform .2s}
