@@ -54,10 +54,16 @@
 .v2-vlist:hover .v2-vtrack,.v2-vlist:focus-within .v2-vtrack{animation-play-state:paused}
 @keyframes v2marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.v2-vlist{overflow-x:auto;padding-left:16px}.v2-vtrack{animation:none}.v2-vtrack>[aria-hidden="true"]{display:none}}
+.v2-stroke{-webkit-text-stroke:12px #FFFFFF;paint-order:stroke fill;filter:drop-shadow(4px 5px 0 #1A1033)}
 .v2-story{transition:transform .2s,box-shadow .2s}.v2-story:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 #1A1033!important}
 .v2-faq summary{list-style:none}.v2-faq summary::-webkit-details-marker{display:none}.v2-faq[open] .v2-plus{transform:rotate(45deg)}.v2-plus{transition:transform .2s}
 .v2-soc{transition:transform .15s}.v2-soc:hover{transform:translate(-2px,-2px)}
 .v2 .iz-badge{border:2.5px solid #1A1033!important;box-shadow:4px 4px 0 #1A1033}
+.v2 .iz-badge{transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.v2 .iz-badge:hover{transform:translate(-2px,-3px);box-shadow:6px 7px 0 #1A1033;filter:brightness(1.25);color:#FFFFFF}
+.v2 .iz-badge:active{transform:translate(1px,1px);box-shadow:2px 2px 0 #1A1033}
+.v2 a.v2-btn:hover,.v2 a.v2-story:hover,.v2 a.v2-soc:hover,.v2 a.v2-story:hover *{color:#1A1033!important}
+.v2 a.v2-btn:active{transform:translate(1px,1px);box-shadow:2px 2px 0 #1A1033}
 @media (max-width:1100px){.v2-stories{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:900px){.v2-badges-row{flex-wrap:wrap!important}.v2 h1,.v2 h2{white-space:normal!important}}
 @media (max-width:520px){.v2-stories{grid-template-columns:1fr 1fr!important;gap:12px!important}.v2-story .v2-h3{font-size:13px!important}.v2-vert{display:none}}
